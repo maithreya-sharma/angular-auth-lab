@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
+import { roleGuard } from './core/role.guard';
 
 export const routes: Routes = [
   {
@@ -13,6 +14,14 @@ export const routes: Routes = [
     path: 'dashboard',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard)
+  },
+  {
+    path: 'admin', canMatch: [roleGuard], data: {roles: ['admin']},
+    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin)
+  },
+  {
+    path: 'forbidden',
+    loadComponent: () => import('./pages/forbidden/forbidden').then(m => m.Forbidden)
   },
   {
     path: '**',

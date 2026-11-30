@@ -1,0 +1,14 @@
+<div style="max-width:480px; margin:40px auto; padding:16px;">
+  <h1>Admin Stats</h1>
+
+  @if(loading()) {
+    <p>Loading...</p>
+  } @else if(stats(); as s) {
+    <p>Users: <strong>{{s.users}}</strong></p>
+    <p>Claims Today: <strong>{{s.claimsToday}}</strong></p>
+  } @else if (error()) {
+    <p role="alert" style="color: #c62828;">{{error()}}</p>
+  }
+
+  <a routerLink="/dashboard">Back to Dashboard</a>
+</div>

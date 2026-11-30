@@ -1,5 +1,11 @@
-<h1>Welcome, {{ auth.currentUser()?.email }}</h1>
-<p>Role: {{ auth.currentUser()?.role }}</p>
-<button (click)="callMe()">Call /me</button>
-<button (click)="auth.logout()">Logout</button>
-@if (result()) { <pre>{{ result() | json }}</pre> }
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 10px;">
+  <h1>Welcome, {{ auth.currentUser()?.email }}</h1>
+  <p>Role: {{ auth.currentUser()?.role }}</p>
+
+  <a *hasRole="'admin'" routerLink="/admin">Admin Stats</a>
+
+  <button (click)="callMe()">Call /me</button>
+  <button (click)="auth.logout()">Logout</button>
+  
+  @if (result()) { <pre>{{ result() | json }}</pre> }
+</div>

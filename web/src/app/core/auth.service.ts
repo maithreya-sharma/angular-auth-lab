@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { Observable, finalize, map, shareReplay, switchMap, tap } from 'rxjs';
 
 const API = 'http://localhost:3000';
+export type Role = 'user' | 'admin';
 
-export interface User { sub: string; email: string; role: 'user' | 'admin'; exp: number; }
+export interface User { sub: string; email: string; role: Role; exp: number; }
 interface LoginResponse { accessToken: string; refreshToken: string; }
 
 @Injectable({ providedIn: 'root' })

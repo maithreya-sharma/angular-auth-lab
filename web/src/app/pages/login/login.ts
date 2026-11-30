@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -12,6 +12,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class Login {
   private auth = inject(AuthService)
   private router = inject(Router)
+  private route = inject(ActivatedRoute)
 
   error = signal<string | null>(null)
   loading = signal(false)
@@ -21,13 +22,20 @@ export class Login {
     password: ['', [Validators.required]]
   })
 
+  private safeReturnUrl(): string {
+    const url = this.route.snapshot.queryParamMap.get('returnUrl')
+    return url && url.startsWith('/') && !url.startsWith('//') ? url : '/dashboard'
+  }
+
   onSubmit() {
     if (this.form.invalid) {return this.form.markAllAsTouched()}
     this.loading.set(true)
     this.error.set(null)
+
     const {email, password} = this.form.getRawValue()
+
     this.auth.login(email, password).subscribe({
-      next: () => this.router.navigate(['/dashboard']),
+      next: () => this.router.navigateByUrl(this.safeReturnUrl()),
       error: () => {
         this.error.set('Invalid Credentials')
         this.loading.set(false)
