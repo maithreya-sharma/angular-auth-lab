@@ -1,8 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { AuthService } from '../../core/auth.service';
+import { AuthService, HasRole } from 'auth-lib';
 import { RouterLink } from '@angular/router';
-import { HasRole } from '../../core/has-role';
 
 @Component({
   imports: [JsonPipe, RouterLink, HasRole],

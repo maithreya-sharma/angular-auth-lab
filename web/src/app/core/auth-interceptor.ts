@@ -1,5 +1,5 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { AuthService } from './auth.service';
+import { AuthService } from 'auth-lib';
 import { inject } from '@angular/core';
 import { catchError, throwError, switchMap } from 'rxjs';
 

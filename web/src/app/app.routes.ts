@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
-import { roleGuard } from './core/role.guard';
+import { authGuard } from 'auth-lib';
+import { roleGuard } from 'auth-lib';
 
 export const routes: Routes = [
   {
