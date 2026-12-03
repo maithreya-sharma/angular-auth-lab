@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from 'auth-lib';
 import { roleGuard } from 'auth-lib';
+import { loadRemoteModule } from '@angular-architects/native-federation';
 
 export const routes: Routes = [
   {
@@ -17,7 +18,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin', canMatch: [roleGuard], data: {roles: ['admin']},
-    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin)
+    loadChildren: () => loadRemoteModule('admin', './routes').then(m => m.ADMIN_ROUTES)
   },
   {
     path: 'forbidden',

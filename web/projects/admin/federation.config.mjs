@@ -7,7 +7,8 @@ export default withNativeFederation({
   name: 'admin',
 
   exposes: {
-    './Component': './projects/admin/src/app/app.ts',
+    // public name the shell asks for  →  file inside this remote
+    './routes': './projects/admin/src/app/admin.routes.ts',
   },
 
   //shareScope: autoShareScope({level: 'minor'}),
